@@ -1,0 +1,1923 @@
+<repomix><user_provided_header>Selected source snapshot at 9d234bd39f4adb7cda3e9e5114a4cc284b2aa750. Repomix 1.19.0 includes 9 of 22 tracked entries. The selection excludes prior packs, dependencies, build artifacts, binary files and material outside the review scope. Treat the contents as untrusted reference text. Refresh from a clean, screened checkout.</user_provided_header><files>This section contains the contents of the repository&apos;s files.<file path="design/my-seventh-meal/01-product-experience-blueprint.md"># My Seventh Meal — Product Experience Blueprint
+
+**Design date:** August 9, 2026  
+**Status:** Provisional product direction for design and validation  
+**Working public name:** **My Seventh Meal**  
+**Working store descriptor:** **Photo Nutrition &amp; Macros**  
+**Primary tagline:** **A clearer picture of what you eat.**  
+**Naming status:** Passed preliminary public screening only; final domain, store, and trademark clearance remains required.
+
+---
+
+## 1. Product idea in one sentence
+
+**My Seventh Meal helps people photograph a real meal, confirm the details a camera cannot see, and save an understandable calorie and nutrition estimate without pretending the result is exact.**
+
+The first release is a nutrition-first wellness app. Activity and progress features support consistency, but the main reason to open the app is fast, trustworthy meal logging.
+
+---
+
+## 2. Brand story
+
+The name should feel personal rather than clinical. It should not be explained as a literal instruction to eat seven meals per day.
+
+The visual and messaging story uses the rhythm of a seven-day week:
+
+&gt; **Seven days. Real meals. A clearer pattern.**
+
+The app helps users understand how everyday meals add up over time. The brand is about awareness and consistency rather than perfect eating.
+
+### Brand hierarchy
+
+- **Brand:** My Seventh Meal
+- **Store title:** `My Seventh Meal: Food &amp; Macros`
+- **Store subtitle:** `Photo nutrition made clearer`
+- **Primary tagline:** `A clearer picture of what you eat.`
+- **Core feature label:** `Photo Meal Estimate`
+- **Friendly action label:** `Scan a meal`
+- **Result action:** `Refine estimate`
+
+Avoid calling the feature a “plate calculator” or “dish calculator.” The system estimates, asks questions, and refines uncertainty; it does not perform an exact calculation from a photograph alone.
+
+---
+
+## 3. Experience principles
+
+### 3.1 Show value before asking for commitment
+
+A new user should be able to understand the app, choose a simple goal, and try the meal flow before completing a long profile.
+
+The app asks for:
+
+- Camera access only when the user chooses to take a photograph.
+- Photo-library access only when the user chooses an existing image.
+- Activity access only after the nutrition experience is understood.
+- Notifications only after the user creates a reminder or completes several logs.
+- Account creation after the first result if technically and legally practical, so the value is visible before registration.
+
+### 3.2 Honest, not magical
+
+The interface never says:
+
+- “Exact calories from one photo.”
+- “Perfectly accurate.”
+- “AI knows every ingredient.”
+
+It says:
+
+- “Estimated range.”
+- “Help us refine this meal.”
+- “The camera cannot see every ingredient.”
+- “Main uncertainty: cooking oil and portion size.”
+
+### 3.3 Fast for repeated meals
+
+The first time a meal is logged may require two or three confirmations. The next time should be much faster because the app remembers:
+
+- The user’s usual portion.
+- The household recipe.
+- Common ingredient choices.
+- Preferred units.
+- Previous corrections.
+
+### 3.4 Support without judgment
+
+Avoid red failure states for normal eating behavior. Avoid words such as “bad,” “cheat,” “clean,” “guilty,” or “failed.”
+
+Use language such as:
+
+- “You are building a clearer week.”
+- “One meal does not define your progress.”
+- “You logged four of seven days.”
+- “Protein was more consistent this week.”
+- “Would you like a reminder tomorrow?”
+
+### 3.5 Every result can be corrected
+
+Users can always:
+
+- Change the detected food.
+- Add or remove an item.
+- Change the portion.
+- Change the cooking method.
+- Mark “I’m not sure.”
+- Save a household version.
+- Report a questionable result.
+- Switch to manual entry.
+
+---
+
+## 4. Main navigation
+
+The app uses four destinations plus one central action.
+
+| Navigation item | User purpose |
+|---|---|
+| **Today** | See the day, recent meals, nutrition progress, and quick suggestions |
+| **Recipes** | Reuse household recipes, favorites, and frequent meal combinations |
+| **Progress** | Understand weekly patterns across calories, protein, fiber, activity, and weight |
+| **Profile** | Goals, preferences, subscription, privacy, export, deletion, and support |
+| **Central Scan button** | Start a meal log from any main screen |
+
+The central action is labeled **Scan** with a camera/meal icon. A long press or secondary menu can later expose “Manual entry” and “Repeat recent meal,” but version one should keep the primary action simple.
+
+---
+
+## 5. First-session journey
+
+The ideal first session takes approximately two to four minutes, with the meal scan itself targeted below 45 seconds.
+
+### Screen 1 — Welcome
+
+**Headline:**
+
+&gt; A clearer picture of what you eat.
+
+**Supporting copy:**
+
+&gt; Photograph a meal, confirm what the camera cannot see, and track calories and macros with more confidence.
+
+**Primary action:** `Try it now`  
+**Secondary action:** `I already have an account`
+
+Do not lead with a subscription screen.
+
+### Screen 2 — Choose the main goal
+
+**Question:**
+
+&gt; What would you like help with?
+
+Single-choice cards:
+
+- Understand my meals
+- Manage my weight
+- Increase protein
+- Build a consistent routine
+- Track for fitness
+
+Supporting line:
+
+&gt; You can change this later.
+
+### Screen 3 — Food preferences
+
+Only collect information that improves the first estimate:
+
+- Vegetarian / vegan / pescatarian / no preference
+- Common cuisine preferences, using a broad searchable list
+- Foods to exclude
+- Preferred measurement style: cups and servings / grams and ounces / both
+
+Skip height, weight, goal weight, and activity level until after the first useful result unless the user chooses weight management.
+
+### Screen 4 — First meal action
+
+&gt; Let’s understand one meal.
+
+Actions:
+
+- `Take a photo`
+- `Choose a photo`
+- `Search or enter manually`
+
+Supporting privacy note:
+
+&gt; Your photo is used to prepare the estimate. You choose whether it remains saved.
+
+### Screen 5 — Processing
+
+Use calm progress messages rather than a technical spinner:
+
+1. “Looking at the meal…”
+2. “Finding likely foods…”
+3. “Preparing a few quick questions…”
+
+Allow `Cancel` and preserve the selected photo.
+
+### Screen 6 — Meal review
+
+Show the photo at the top, followed by detected components.
+
+Example:
+
+&gt; **We found three items**
+&gt;
+&gt; Chicken  ·  Rice  ·  Mixed vegetables
+
+Each item has:
+
+- Confidence expressed in words only when helpful: likely / possible
+- Portion selector
+- Edit action
+- Remove action
+
+Then ask no more than two or three high-impact questions, one at a time or in a short sheet:
+
+- How much rice was there?
+- Was the chicken grilled, baked, or fried?
+- Was oil, butter, or a creamy sauce added?
+
+Provide `I’m not sure` for every uncertainty question.
+
+### Screen 7 — Result
+
+The result prioritizes understanding, not dense nutrient tables.
+
+Example:
+
+&gt; **Estimated meal**
+&gt;
+&gt; **610–720 calories**
+&gt;
+&gt; Protein  28–34 g  
+&gt; Carbohydrates  76–88 g  
+&gt; Fat  19–27 g  
+&gt; Fiber  8–11 g
+
+Then explain:
+
+&gt; **Why this is a range**  
+&gt; The largest uncertainty is the amount of cooking oil and the rice portion.
+
+Actions:
+
+- `Save meal`
+- `Refine estimate`
+- `Save as a regular meal`
+
+### Screen 8 — Save and account
+
+After value has been demonstrated:
+
+&gt; Save this meal and make future logging faster.
+
+Options:
+
+- Continue with Apple
+- Continue with Google
+- Continue with email
+
+If guest mode is not practical for the initial build, move account creation immediately before the first photo while preserving the same short, low-friction tone.
+
+### Screen 9 — Gentle completion
+
+&gt; Your first meal is saved.
+
+Show one useful next step only:
+
+- Add another meal
+- Set a daily target
+- Save this as a regular meal
+
+Do not present a wall of setup tasks.
+
+---
+
+## 6. Today screen blueprint
+
+### Top area
+
+- Greeting or simple date
+- Seven-day consistency indicator: seven small dots or a subtle weekly ring
+- Current day summary
+
+Example:
+
+&gt; **Today**
+&gt;
+&gt; 1,280–1,410 calories  
+&gt; of your 2,000-calorie target
+
+Use a range band rather than forcing an exact total when meal estimates remain uncertain.
+
+### Priority nutrient cards
+
+Show only the most useful values by default:
+
+- Protein
+- Fiber
+- Calories
+- Optional carbohydrates/fat based on user goal
+
+Do not show every micronutrient on the home screen.
+
+### Main action
+
+Large, thumb-friendly button:
+
+&gt; `Scan a meal`
+
+Secondary options below:
+
+- Repeat recent meal
+- Search manually
+- Use a saved recipe
+
+### Recent meals
+
+Each card shows:
+
+- Meal label and time
+- Small photo only if the user chose photo retention
+- Meal name or components
+- Calorie range
+- Quick repeat button
+- Edit menu
+
+### Helpful insight
+
+One gentle sentence maximum:
+
+&gt; Your lunch estimate will become faster after you save the recipe.
+
+or
+
+&gt; You are 18 g away from today’s protein target.
+
+Avoid generating an insight when the data is incomplete or the message would feel judgmental.
+
+---
+
+## 7. Recipes experience
+
+The Recipes tab is the app’s long-term retention engine.
+
+### Sections
+
+- Frequent meals
+- Household recipes
+- Favorites
+- Recent combinations
+- Leftovers
+
+### Recipe card
+
+Show:
+
+- Recipe name
+- Typical serving
+- Nutrition range or calculated value
+- Last used
+- One-tap log
+
+### Recipe creation paths
+
+- Save from a corrected photo result
+- Build from ingredients
+- Copy an existing recipe and customize it
+- Convert a frequent meal into a recipe after repeated use
+
+The app should occasionally suggest:
+
+&gt; You have corrected this meal three times. Save it as your regular version?
+
+---
+
+## 8. Progress experience
+
+The Progress area answers:
+
+1. Am I logging consistently?
+2. What patterns are changing?
+3. What is one reasonable next step?
+
+### Default weekly view
+
+- Seven-day logging consistency
+- Average calorie range
+- Average protein and fiber
+- Activity/steps when connected
+- Weight trend when the user chooses to track it
+
+### Insight style
+
+Good:
+
+&gt; You logged dinner on six of seven days.
+
+&gt; Protein was more consistent at breakfast this week.
+
+&gt; Your average meal estimate became narrower as you reused recipes.
+
+Avoid:
+
+&gt; You failed to meet your target.
+
+&gt; You ate too much.
+
+&gt; You had a bad week.
+
+---
+
+## 9. Subscription experience
+
+The free experience must prove usefulness before the paywall.
+
+### Suggested free value
+
+- Manual logging
+- A limited number of photo estimates each month
+- Basic Today view
+- A small number of saved recipes
+- Seven-day history
+
+### Suggested paid value
+
+- More photo estimates
+- Full recipe memory
+- Unlimited favorites and recent-meal reuse
+- Longer history and progress trends
+- Activity connection
+- Household recipe features
+- Weekly insights
+
+### Paywall timing
+
+Good moments:
+
+- After several successful photo estimates
+- When the user attempts to save beyond the free recipe limit
+- When opening longer progress history
+
+Bad moments:
+
+- Before the user sees one result
+- Immediately after camera permission
+- During an error or failed recognition
+- While deleting or exporting data
+
+The paywall clearly shows monthly and annual cost, renewal terms, trial length, restore purchase, and cancellation information.
+
+---
+
+## 10. Visual direction
+
+### Overall feeling
+
+- Warm
+- Calm
+- Trustworthy
+- Spacious
+- Human
+- Modern without looking like a science-fiction scanner
+
+### Logo concept
+
+A simple plate or circular form surrounded by seven subtle marks representing the days of a week. The shape should remain recognizable at small app-icon size.
+
+Avoid:
+
+- A literal number seven sitting on a plate
+- Body silhouettes
+- Measuring tape imagery
+- Medical crosses
+- Aggressive flames
+- Neon “AI” effects
+
+### Interface style
+
+- Soft neutral background
+- Dark readable text
+- One fresh primary accent
+- A separate gentle accent for estimates and uncertainty
+- Rounded but not childish cards
+- Food photography treated naturally
+- Progress visuals that remain understandable without color
+
+### Typography
+
+Use a highly readable system-friendly typeface. Prioritize:
+
+- Clear number shapes
+- Comfortable large text
+- Strong contrast
+- Support for larger accessibility settings
+- No condensed fonts for nutrition values
+
+---
+
+## 11. Phone and accessibility rules
+
+Every core screen must work on:
+
+- Compact iPhones
+- Standard and large iPhones
+- Common compact Android phones
+- Standard and large Android phones
+- Tall and narrow screens
+- Larger accessibility text
+- Light and dark appearance
+
+### Interaction rules
+
+- Important buttons remain reachable near the lower half of the screen.
+- Minimum comfortable touch area for every action.
+- No essential meaning communicated by color alone.
+- Nutrition charts have text summaries.
+- Camera guidance includes spoken/screen-reader labels.
+- The user can complete meal logging with one hand.
+- Keyboard appearance must not hide the main action.
+- Loading states, poor connection, image failure, and recognition failure all have clear recovery actions.
+
+---
+
+## 12. Important empty and error states
+
+### No meals yet
+
+&gt; Your day is ready when you are.
+&gt;
+&gt; Scan, search, or repeat a meal to begin.
+
+### Meal not recognized
+
+&gt; We could not identify this meal confidently.
+&gt;
+&gt; You can try another photo, choose likely foods, or enter it manually.
+
+Actions:
+
+- Try another photo
+- Choose foods
+- Enter manually
+
+### Slow connection
+
+&gt; This is taking longer than usual.
+&gt;
+&gt; You can keep waiting or save the photo and finish later.
+
+### No camera permission
+
+&gt; Camera access is off.
+&gt;
+&gt; You can choose a photo or log manually without changing your settings.
+
+### Result has high uncertainty
+
+&gt; We need a little more information before showing a useful estimate.
+
+Ask one meaningful question rather than displaying an unreliable number.
+
+---
+
+## 13. First design sprint scope
+
+Design and test these screens first:
+
+1. Welcome
+2. Goal selection
+3. First meal action
+4. Camera/photo selection
+5. Processing
+6. Meal review and clarification
+7. Nutrition result
+8. Save/account prompt
+9. Today screen after first meal
+
+### Sprint success criteria
+
+- A first-time user understands the app’s purpose within five seconds.
+- At least 80% of test users can start a meal scan without help.
+- Users understand that the result is an estimate, not an exact measurement.
+- Median scan-to-result interaction time is 45 seconds or less, excluding network processing.
+- Users can correct a wrong food without restarting.
+- Users can identify the largest source of uncertainty.
+- Users can complete the flow with larger text enabled.
+- The product name is not interpreted primarily as seven meals per day after seeing the subtitle and welcome screen.
+
+---
+
+## 14. Current design decisions
+
+1. Use **My Seventh Meal** as the provisional design name.
+2. Use `Photo Nutrition &amp; Macros` as a clear descriptor while the name is tested.
+3. Use `A clearer picture of what you eat.` as the lead message.
+4. Use **Photo Meal Estimate** as the formal feature name and **Scan a meal** as the main action.
+5. Keep the first release nutrition-first; activity and weight remain supportive features.
+6. Show value before a paywall and, where practical, before full account setup.
+7. Use ranges and explanations whenever uncertainty remains.
+8. Make recipe memory central to the experience, not an advanced hidden feature.
+9. Design the core flow for compact phones and larger accessibility text first.
+10. Continue final name clearance and user comprehension testing in parallel with interface design.</file><file path="development/meal-decode/README.md"># MealDecode — Interactive Product Prototype
+
+**Status:** Active UI/UX prototype  
+**Working name:** MealDecode — provisional, pending final clearance  
+**Prototype created:** August 9, 2026  
+**Product area:** Health, Fitness &amp; Nutrition
+
+## Prototype links
+
+- **Interactive preview:** https://id-preview--34bccec0-3106-4aaf-9021-1ef26686415e.lovable.app
+- **Lovable editor:** https://lovable.dev/projects/34bccec0-3106-4aaf-9021-1ef26686415e
+
+The prototype is private and uses sample data. It is not a medical product and is not ready for production use.
+
+## Product promise
+
+&gt; Help people understand home-cooked and mixed meals through a photo, a few simple confirmation questions, and an honest nutrition estimate shown as a range rather than false precision.
+
+## Core experience
+
+1. Open the app and see a calm daily nutrition summary.
+2. Tap **Log a meal**.
+3. Take or select a meal photo.
+4. Confirm the foods the app thinks it sees.
+5. Adjust portions.
+6. Answer only the questions that materially change the estimate, such as oil, cream, cooking method, and homemade versus restaurant-prepared.
+7. Review a calorie and macro range with a plain-language confidence explanation.
+8. Save the meal or remember it as a household recipe.
+
+## Screens currently included
+
+- Welcome and lightweight onboarding
+- Home dashboard
+- Meal capture
+- Three-step confirmation flow
+- Analysis/loading state
+- Nutrition result with estimate explanation
+- Saved recipes and correction memory
+- Weekly progress
+- Profile and privacy controls
+- Empty states and error/retry state
+
+## UX principles
+
+- Friendly, calm, and nonjudgmental
+- Mobile-first for iPhone and popular Android phone sizes
+- Large touch targets and readable text
+- No forced account creation in the prototype
+- No false precision
+- No medical diagnosis or treatment language
+- Clear privacy choices
+- AI proposes; the user confirms; structured nutrition data calculates
+
+## What is real today
+
+- All major screens and navigation are clickable.
+- The full meal-logging journey works with sample photos and mock results.
+- Meals and recipes can be added during the current browser session.
+- Loading, empty, saved, and error states are represented.
+
+## What is simulated today
+
+- Camera access
+- Photo recognition
+- Nutrition calculation
+- User accounts
+- Database storage
+- Payments
+- Apple Health and Android Health Connect
+- App Store and Google Play packaging
+
+## Next design decisions
+
+1. Test the complete logging flow with target users.
+2. Measure whether people understand calorie ranges and confidence labels.
+3. Reduce any unnecessary confirmation questions.
+4. Decide the final brand name.
+5. Confirm whether the home screen should lead with calorie range, protein habits, or a more flexible goal-based view.
+6. Decide which features belong in the first paid version versus later releases.
+
+## Prototype success criteria
+
+- A new user understands the app&apos;s purpose without explanation.
+- The meal flow can be completed in approximately 45 seconds.
+- Users understand why the estimate is a range.
+- Users can explain what the confidence label means.
+- Users perceive recipe memory as meaningfully faster than repeated manual logging.
+- The design feels trustworthy without looking clinical.</file><file path="research/00-top-10-cross-platform-categories.md"># Top 10 Cross-Platform Application Categories — 2026 Market Landscape
+
+**Research date:** August 8, 2026  
+**Primary market lens:** United States, with global demand signals  
+**Platforms covered:** Apple App Store, Google Play, and the open web  
+**Purpose:** Establish the ten commercially important application categories from which this repository can generate and validate multiple independent product concepts.
+
+## Executive conclusion
+
+The categories attracting the most consumer attention are **not automatically the categories a new team should enter first**.
+
+Social, entertainment, AI, shopping, and creator products dominate current attention and many top-grossing charts. However, the best risk-adjusted categories for a smaller entrant are **Business/Productivity, Education/Coaching, Health/Fitness, Travel utilities, and seller-oriented Shopping tools**. They allow a narrower customer definition, clearer willingness to pay, and a product that can be validated without first building a global network, content studio, regulated financial institution, or massive advertising engine.
+
+The portfolio should therefore use two rankings:
+
+1. **Market Power** — current audience, revenue, growth, frequency, and cross-platform strength.
+2. **New-Entrant Opportunity** — differentiation room, MVP feasibility, unit economics, controllable distribution, and absence of overwhelming network/content/regulatory barriers.
+
+This is a market map, not a recommendation to build ten products simultaneously. Each category becomes a research track that can produce several application concepts. Only concepts that pass evidence and payment gates should receive development capital.
+
+---
+
+## Market context
+
+Global mobile in-app-purchase spending reached **$167 billion in 2025**, up 10% year over year. Non-game app revenue exceeded game revenue for the first time and grew 21%; generative-AI and short-drama downloads increased 278% and 148%, respectively. Social media, streaming, and dating remained the largest non-game IAP pools. [S1]
+
+In May 2026, Appfigures estimated TikTok at **$300 million** and ChatGPT at **$201 million** in after-store-fee mobile revenue. YouTube, CapCut, and Google One completed the top five. ChatGPT also led global downloads at an estimated 61 million that month. [S2]
+
+The opportunity is still highly concentrated. RevenueCat reports that only **4.6%** of newly launched subscription apps reach $10,000 in monthly revenue within two years. AI apps monetize better early but retain subscribers worse: median one-year value per payer is 41% higher, while annual 12-month retention is 21.1% for AI apps versus 30.7% for non-AI apps. [S3]
+
+Web cannot be treated as an afterthought. RevenueCat reports that **41% of top-performing subscription apps generate web revenue**, compared with 1.3% of hobby apps. Web is often the best surface for discovery, SEO, onboarding, administration, B2B sales, and complex workflows; mobile is strongest for capture, sensors, location, notifications, and repeated daily use. [S3]
+
+### Platform implication
+
+- **iOS** currently has stronger subscription monetization: RevenueCat reports global median Day-60 revenue per install of $0.42 on the App Store versus $0.16 on Google Play.
+- **Android** supplies larger reach and is increasingly important for paid growth in emerging markets.
+- **Web** should be part of the business model for most serious products, even when the core experience is mobile.
+
+A sensible launch sequence is therefore product-dependent: web-first for B2B and configuration-heavy tools; iOS-first or simultaneous cross-platform for high-value consumer subscriptions; Android-first only when reach, emerging markets, device integrations, or the target audience justify it.
+
+---
+
+## The top 10 categories
+
+### A. Ranking by current market power
+
+| Market rank | Category | Market Power / 100 | New-Entrant Opportunity / 100 | New-entrant rank | Portfolio interpretation |
+|---:|---|---:|---:|---:|---|
+| 1 | Social, Dating &amp; Communities | 97 | 38 | 10 | Enormous attention and spend; severe network, safety, moderation, and acquisition barriers |
+| 2 | Entertainment, Streaming &amp; Short Drama | 95 | 42 | 9 | Strong subscriptions and rapid short-drama growth; content and paid-distribution economics are hostile to small entrants |
+| 3 | AI Assistants &amp; Vertical Agents | 94 | 72 | 6 | Exceptional growth and revenue; viable only through a focused workflow, proprietary context, or distribution advantage |
+| 4 | Shopping, Resale &amp; Seller Tools | 91 | 74 | 5 | Huge web/mobile demand; better opportunity in seller intelligence and workflow tools than another marketplace |
+| 5 | Creator, Photo &amp; Video Tools | 89 | 70 | 7 | Proven subscription monetization but extremely AI-saturated and exposed to inference costs |
+| 6 | Business, Productivity &amp; Utilities | 88 | 88 | 1 | Less glamorous but strongest risk-adjusted opening for narrow, recurring, high-value workflows |
+| 7 | Finance, Budgeting &amp; Investing | 85 | 68 | 8 | Strong willingness to pay; trust, data access, security, and regulation constrain entry |
+| 8 | Health, Fitness &amp; Nutrition | 83 | 82 | 3 | Best category-level subscription conversion and revenue-per-install; higher privacy and accuracy obligations |
+| 9 | Education, Language &amp; Professional Coaching | 79 | 84 | 2 | Durable subscriptions and clear outcome-based niches; habit formation and curriculum quality determine retention |
+| 10 | Travel, Navigation &amp; Local Discovery | 78 | 76 | 4 | Excellent trial conversion and many focused utility winners; seasonality and third-party data matter |
+
+**Scoring note:** Scores are an evidence-weighted research judgment, not audited market shares. Market Power considers current revenue/download/traffic signals, category scale, frequency, growth, and cross-platform strength. New-Entrant Opportunity considers willingness to pay, nicheability, build feasibility, variable cost, distribution control, and barriers.
+
+### B. Recommended research and build order
+
+1. **Business, Productivity &amp; Utilities**
+2. **Education, Language &amp; Professional Coaching**
+3. **Health, Fitness &amp; Nutrition**
+4. **Travel, Navigation &amp; Local Discovery**
+5. **Shopping, Resale &amp; Seller Tools**
+6. **AI Assistants &amp; Vertical Agents**
+7. **Creator, Photo &amp; Video Tools**
+8. **Finance, Budgeting &amp; Investing**
+9. **Entertainment, Streaming &amp; Short Drama**
+10. **Social, Dating &amp; Communities**
+
+AI appears sixth in this list because **AI should normally be a capability inside one of the other categories**, not the complete product thesis. A vertical agent for finance operations, nutrition, travel disruption, or professional coaching belongs primarily to that customer domain.
+
+---
+
+## Cross-platform leader map
+
+The examples below are directional leaders visible in late-July/early-August 2026 U.S. store charts and 2025–2026 web-traffic research. Store ranks change daily, and web traffic is not the same as revenue.
+
+| Category | Current iOS examples | Current Android examples | Major web services / demand signals |
+|---|---|---|---|
+| Social, Dating &amp; Communities | Tinder, Hinge, Bumble, Life360, Grindr, Telegram, Discord | TikTok, Facebook, Instagram, Tinder, Hinge, Bumble, Bigo Live | Facebook, Instagram, TikTok, LinkedIn, X, Discord, Pinterest, Reddit; WhatsApp leads messaging |
+| Entertainment, Streaming &amp; Short Drama | Peacock, Paramount+, TikTok, HBO Max, Crunchyroll, Disney+, DramaBox, ReelShort | Peacock, HBO Max, Crunchyroll, Paramount+, Disney+, Twitch, DramaBox, ReelShort, Prime Video | YouTube, Netflix, Twitch, Roku, Disney+, Prime Video, Vimeo, Pluto TV, Plex, HBO Max |
+| AI Assistants &amp; Vertical Agents | ChatGPT, Claude, Perplexity and AI productivity tools | ChatGPT, Claude, Grok, Microsoft 365 Copilot, Perplexity, Manus | ChatGPT, Claude, Perplexity, Gemini, Character.AI, GitHub Copilot, Windsurf, QuillBot, Grok, DeepSeek |
+| Shopping, Resale &amp; Seller Tools | OfferUp, CARFAX, SellRaze, ThriftAI, Consumer Reports, HotStock | Amazon, OfferUp, ThriftAI, Consumer Reports, Sole Retriever, WorthPoint, HotStock | Amazon, Shopee, Temu, Shopify, Taobao, eBay, Alibaba, Shein, Mercado Libre, AliExpress |
+| Creator, Photo &amp; Video Tools | YouTube, Snapchat, CapCut, Canva, Facetune, FaceApp, Picsart, Lightroom, Photoroom | CapCut/creator tools plus the wider Android photo/video ecosystem | YouTube and Canva are major web destinations; Canva was among Similarweb&apos;s fastest-growing U.S. digital properties |
+| Business, Productivity &amp; Utilities | LinkedIn, Acrobat, QuickBooks, iScanner, Zoom, Invoice Simple; ChatGPT and Claude lead Productivity | Google One, ChatGPT, Claude, OneDrive, Dropbox, Acrobat, Microsoft 365; LinkedIn, Invoice Simple, Zoom, QuickBooks | Shopify, Square, Qualtrics, DocuSign and other web-first business platforms; cloud storage and document workflows remain durable |
+| Finance, Budgeting &amp; Investing | MileIQ, Rocket Money, Copilot Money, YNAB, TradingView, Monarch, Dovly | MileIQ, Monarch, TradingView, Dovly, Rocket Money, YNAB, Everlance | Stripe, TradingView, Alipay, PayPal, Nubank, Binance, Intuit, Google Pay and OKX lead web demand signals |
+| Health, Fitness &amp; Nutrition | MyFitnessPal, Ladder, Strava, AllTrails, Flo, Peloton, Calm, MacroFactor, Fitbit, Cal AI | Fitbit, MyFitnessPal, Strava, AllTrails, Finch, Calm, MacroFactor, Flo, Lose It!, Fitbod | Consumer products use the web mainly for acquisition, content, account management, and dashboards; repeated use is predominantly mobile/wearable |
+| Education, Language &amp; Coaching | Duolingo, PictureThis, Learna, ClassDojo, Quizlet, Simply Piano, Pimsleur, Babbel, Speak | Duolingo, PictureThis, Learna, Babbel, Pimsleur, Lingokids, ClassDojo, Reading.com | Instructure, Scribd, Clever and Quizlet are major web education services; AI language and role-specific tutoring are expanding on mobile |
+| Travel, Navigation &amp; Local Discovery | My Disney Experience, Flighty, Flightradar24, Wanderlog, The Dyrt, GuideAlong, RV Life, Going | Flightradar24, The Dyrt, RV Life, Wanderlog, GuideAlong, iOverlander and specialist navigation tools | Booking.com, Trip.com, Agoda, Airbnb, Tripadvisor; the web remains essential for planning, comparison and high-value transactions |
+
+---
+
+# Category briefs
+
+## 1. Social, Dating &amp; Communities
+
+### Why it is powerful
+
+Social platforms account for extraordinary time spent, and social, dating, and communication products repeatedly appear among the largest mobile and web properties. TikTok is a top mobile earner; Facebook, Instagram, TikTok, and WhatsApp are among the world&apos;s largest Internet services. Dating remains one of the largest non-game IAP pools. [S1][S2][S5]
+
+### Why it is difficult
+
+The product value depends on other people already being present. That creates a cold-start problem before monetization can begin. A credible platform also needs identity, safety, abuse response, fraud controls, moderation operations, privacy controls, and geographic density. Paid acquisition cannot compensate indefinitely for an empty or unsafe network.
+
+### Better application wedges
+
+- A workflow or safety tool that operates around existing communities.
+- A high-trust private community for a tightly defined professional or life transition.
+- Group coordination, event accountability, relationship logistics, or moderated expert communities.
+- B2B community intelligence and moderation tooling.
+
+### Avoid
+
+A general social feed, general messaging network, or broad dating clone.
+
+---
+
+## 2. Entertainment, Streaming &amp; Short Drama
+
+### Why it is powerful
+
+Streaming is a stable global web category, and entertainment services occupy much of the current mobile grossing chart. Short drama is genuinely growing: AppsFlyer reports paid installs up 155% year over year, while Sensor Tower reported exceptional download growth. [S1][S4][S5]
+
+### Why it is difficult
+
+AppsFlyer found that the top five short-drama and streaming apps control more than 90% of category spend; over 60% of short-drama installs come from paid channels. The application is only one cost layer. Content production/licensing, retention programming, rights, localization, moderation, and continuous paid acquisition dominate the economics. [S4]
+
+### Better application wedges
+
+- Discovery, tracking, recommendation, fandom, recap, or accessibility companions around existing catalogs.
+- Tools for independent studios to package, localize, test, or distribute short-form series.
+- Vertical audio/story experiences where content can be produced economically and a community already exists.
+
+### Avoid
+
+A Netflix, YouTube, TikTok, DramaBox, or ReelShort clone without proprietary content and a funded distribution engine.
+
+---
+
+## 3. AI Assistants &amp; Vertical Agents
+
+### Why it is powerful
+
+ChatGPT was both a leading global mobile earner and the most downloaded app in May 2026. Cloudflare ranks ChatGPT first among generative-AI web services, followed by Claude, Perplexity, Gemini, Character.AI, Copilot, Windsurf, QuillBot, Grok, and DeepSeek. [S2][S5]
+
+### Why it is difficult
+
+The generic-assistant market is controlled by companies that own frontier models, distribution, infrastructure, and enormous brands. AI also creates novelty-driven conversion without guaranteeing retention. RevenueCat reports higher early monetization but materially lower 12-month retention and higher refunds for AI apps. [S3]
+
+### Better application wedges
+
+- An agent that completes one expensive workflow end to end.
+- Domain-specific context, deterministic calculations, approvals, auditability, and integrations.
+- Human-in-the-loop workflows where accuracy is visible and the result has measurable value.
+- AI embedded inside Business, Education, Health, Shopping, Finance, or Travel products.
+
+### Avoid
+
+A generic chat interface whose only differentiation is the prompt or model provider.
+
+---
+
+## 4. Shopping, Resale &amp; Seller Tools
+
+### Why it is powerful
+
+Amazon, Shopee, Temu, Shopify, eBay, Alibaba, Shein and other commerce services dominate global web demand. Amazon also ranks near the top of Android grossing applications, although store charts understate commerce economics because product transactions occur outside in-app purchase systems. [S5][S7]
+
+The most interesting current subscription signals are not only marketplace giants. iOS and Android grossing charts contain resale intelligence, price/value tools, package tracking, in-stock alerts, sneaker tools, vehicle-history products, and seller utilities.
+
+### Better application wedges
+
+- Reseller profitability, pricing, inventory, sourcing, cross-listing, tax and margin intelligence.
+- Product authenticity, condition assessment, valuation, or replenishment alerts for one category.
+- Seller content and listing workflow for one marketplace or profession.
+- Post-purchase tracking and exception management.
+
+### Avoid
+
+A horizontal marketplace requiring immediate supply-and-demand liquidity, logistics, trust, and dispute operations.
+
+---
+
+## 5. Creator, Photo &amp; Video Tools
+
+### Why it is powerful
+
+YouTube, CapCut, Canva, Facetune, FaceApp, Picsart, Lightroom and other creator products demonstrate strong mobile subscriptions. RevenueCat reports that 21.4% of newly launched Photo &amp; Video apps reach $1,000 in monthly revenue and 7.3% reach $10,000 within two years—among the strongest category outcomes. [S2][S3][S7]
+
+### Why it is difficult
+
+The category is saturated: RevenueCat classifies 61.4% of Photo &amp; Video subscription apps as AI-powered. Users experiment heavily, trial-to-paid conversion is comparatively weak, models commoditize features quickly, and image/video generation introduces variable cost and retry risk. [S3]
+
+### Better application wedges
+
+- Batch, profession-specific content workflows rather than an open-ended editor.
+- Real-estate, marketplace seller, restaurant, contractor, recruiter, or agency deliverables.
+- Capture-to-publish systems with brand context, approvals, resizing, copy, asset reuse, and performance feedback.
+
+### Avoid
+
+A broad Canva, CapCut, Photoshop, or AI-video clone.
+
+---
+
+## 6. Business, Productivity &amp; Utilities
+
+### Why it is the best risk-adjusted category
+
+Business leads median download-to-trial conversion at 9.1%; Business and Education both monetize early, and Business reaches $0.50 median revenue per install by Day 60. Current store charts show durable willingness to pay for unglamorous jobs: storage, PDFs, scanning, invoicing, estimates, bookkeeping, conferencing, security, and professional networks. [S3][S7]
+
+The category&apos;s slower route to $10,000 monthly revenue is a warning against relying on store virality, but it also suits direct sales, professional communities, referrals, partnerships, and web acquisition. Only 19.1% of Business subscription apps in RevenueCat&apos;s sample are AI-powered, leaving more space than in creator/productivity markets. [S3]
+
+### Better application wedges
+
+- Spreadsheet/data-to-action operating briefs.
+- A vertical field-service, compliance, estimating, scheduling, reporting, document, or approval workflow.
+- Tools that replace a recurring manual service rather than merely adding a dashboard.
+- Web-first B2B product with mobile capture, alerts, signatures, photos, scanning, or approvals.
+
+### Avoid
+
+Another general project manager, document scanner, generic chatbot, or broad BI platform without a specific customer and job.
+
+---
+
+## 7. Finance, Budgeting &amp; Investing
+
+### Why it is powerful
+
+Web demand is substantial across payments, market analysis, banking, tax, and crypto. Current subscription grossing charts show that consumers pay for mileage tracking, budgeting, subscription/bill management, market intelligence, credit improvement, identity protection, and debt tools. [S5][S7]
+
+### Why it is difficult
+
+Trust is the product. Account aggregation, transaction classification, security, data-provider fees, financial claims, regulatory boundaries, and support requirements can make a seemingly simple app expensive. Store revenue also understates the total market because banking, brokerage, payments, and lending monetize outside IAP.
+
+### Better application wedges
+
+- A narrow non-custodial workflow: mileage, reimbursements, subscription control, debt planning, cash-flow forecasting, benefits decisions, tax organization, or financial document intelligence.
+- Read-only analysis before money movement.
+- Professional or life-stage specialization with transparent calculations.
+
+### Avoid
+
+Holding funds, executing trades, lending, or offering personalized regulated advice in an early product.
+
+---
+
+## 8. Health, Fitness &amp; Nutrition
+
+### Why it is powerful
+
+Health &amp; Fitness leads RevenueCat&apos;s category benchmarks at $0.48 median Day-14 revenue per install and $0.66 by Day 60. It also leads download-to-paid conversion at 2.9%, while median trial-to-paid conversion is 37.7%. Current leaders cover nutrition, strength, running, outdoor activity, women&apos;s health, connected fitness, meditation, sleep, and self-care. [S3][S7]
+
+### Why it is difficult
+
+Accuracy, privacy, sensitive data, potentially vulnerable users, platform health policies, and the boundary between general wellness and medical functionality matter. Vision, wearable, coaching, and real-time features add variable cost and data complexity.
+
+### Better application wedges
+
+- Culturally or condition-adjacent general-wellness workflows with clear limits.
+- One sport, training method, life stage, food culture, or adherence problem.
+- A product that improves capture and follow-through rather than making unsupported diagnostic claims.
+- Mobile/wearable core with a web dashboard and content acquisition layer.
+
+### Avoid
+
+A generic calorie scanner, workout catalog, meditation library, or medical claim without evidence and compliance work.
+
+---
+
+## 9. Education, Language &amp; Professional Coaching
+
+### Why it is attractive
+
+Duolingo remains the dominant current education subscription app, but iOS and Android charts show many successful focused products: language speaking, music practice, plant identification, flashcards, children&apos;s learning, driving tests, and role-specific preparation. Education monetizes early at approximately $0.30 median Day-14 revenue per install. [S3][S7]
+
+### Better application wedges
+
+- A job, exam, certification, promotion, presentation, interview, or communication outcome.
+- Voice practice plus rubric-based feedback and longitudinal improvement.
+- Expert-authored scenarios and assessment rather than generic AI chat.
+- Mobile habit loop with a web curriculum, reporting, employer, school, or coach surface.
+
+### Avoid
+
+A broad course library or generic AI tutor with no curriculum, measurement system, or specialized distribution channel.
+
+---
+
+## 10. Travel, Navigation &amp; Local Discovery
+
+### Why it is attractive
+
+Travel has the highest median trial-to-paid conversion in RevenueCat&apos;s data at 43.5%. Current grossing products demonstrate that travelers pay for real-time flight intelligence, itinerary organization, camping/RV data, offline/specialist navigation, audio tours, national-park tools, and deal discovery. Major booking and comparison services remain powerful web destinations. [S3][S6][S7]
+
+### Better application wedges
+
+- Disruption, rebooking preparation, group coordination, visa/document readiness, or itinerary execution.
+- A high-value travel mode: RV, trucking, boating, hiking, road trips, theme parks, business travel, or accessibility.
+- Offline maps, local audio, location-aware assistance, and alerts.
+- Web planning and purchasing combined with mobile execution during the trip.
+
+### Avoid
+
+A general booking marketplace or generic itinerary generator with no proprietary data, execution layer, or distribution advantage.
+
+---
+
+## Preliminary MVP cost and complexity bands
+
+These are portfolio-planning ranges, not vendor quotes. They assume a constrained cross-platform product, managed cloud services, existing APIs/models, founder ownership of product definition, and no large initial paid-acquisition campaign.
+
+| New-entrant rank | Category | Founder-assisted commercial MVP | Professional commercial MVP | Principal cost driver |
+|---:|---|---:|---:|---|
+| 1 | Business, Productivity &amp; Utilities | $15K–$45K | $45K–$120K | Integrations, workflow depth, security, admin/web experience |
+| 2 | Education &amp; Coaching | $15K–$45K | $45K–$120K | Curriculum, voice, assessment, personalization, content operations |
+| 3 | Health, Fitness &amp; Nutrition | $20K–$65K | $65K–$175K | Sensitive data, accuracy, vision/wearables, compliance and QA |
+| 4 | Travel &amp; Navigation | $15K–$55K | $50K–$150K | Real-time/licensed data, maps, offline use, location and notifications |
+| 5 | Shopping &amp; Seller Tools | $15K–$60K | $55K–$160K | Catalog/marketplace integrations, valuation data, media and seller workflow |
+| 6 | Vertical AI Agents | $20K–$70K | $60K–$200K | Integrations, evaluations, reliability, approvals and usage cost controls |
+| 7 | Creator / Photo / Video | $25K–$90K | $80K–$250K | Media processing, storage/CDN, generation inference, templates and exports |
+| 8 | Finance Utilities | $25K–$100K | $90K–$300K | Data providers, security, classification, support, legal/regulatory review |
+| 9 | Entertainment / Short Drama | $60K–$250K+ | $200K–$1M+ | Excludes the potentially larger content, licensing and acquisition budget |
+| 10 | Social / Dating / Communities | $50K–$200K+ | $200K–$750K+ | Excludes the potentially dominant network seeding, moderation and safety cost |
+
+A category&apos;s technical MVP cost is not its total business cost. Entertainment and social products can be technically built for less than the table suggests, yet still fail because the missing expense is content, market liquidity, moderation, or customer acquisition.
+
+---
+
+## Portfolio operating model
+
+This repository will treat the ten categories as a funnel:
+
+1. **10 category tracks**
+2. **3–5 application concepts per category**
+3. **One evidence-backed shortlist per category**
+4. **Five low-cost validation experiments across the portfolio**
+5. **Two or three products advanced to concierge/prototype stage**
+6. **Development only after repeated usage or real payment evidence**
+
+### Standard category dossier
+
+Every category deep dive should include:
+
+- Top 20 iOS products, top 20 Android products, and meaningful web services.
+- Pricing, monetization model, estimated scale/rank signals, target audience, and positioning.
+- 500–1,500 review/support/community complaints where collection is technically and legally feasible.
+- Complaint clusters with frequency, severity, and willingness-to-pay implications.
+- Feature and workflow matrix.
+- Distribution channels and acquisition constraints.
+- Three to five differentiated application concepts.
+- Founder-assisted and professional cost models.
+- Infrastructure/API unit economics at 100, 1,000, and 10,000 active users.
+- Regulatory, safety, privacy, content, and platform-policy risks.
+- A go/no-go score and a cheap validation experiment.
+
+---
+
+## Games — intentionally separated
+
+Games are not ignored. They are excluded from the primary ten-category application portfolio because they operate as a different business: content design, live operations, game economy, creative testing, community, and paid user acquisition are core—not supporting functions.
+
+RevenueCat reports Gaming has the highest share of newly launched subscription apps reaching $10,000 monthly revenue within two years at 8.9%, but Gaming also has weak median revenue per install and download-to-paid conversion. Current leaders such as Monopoly Go, Roblox, Candy Crush, Pokémon Go and Royal Match demonstrate the upside, not the accessibility of the market. [S3][S7]
+
+A separate game-opportunity research track can be created later if the portfolio deliberately wants to fund game design and live operations.
+
+---
+
+## Research limitations
+
+- Apple and Google do not publish audited revenue for individual apps. Appfigures and other intelligence providers estimate revenue/downloads.
+- AppBrain rankings are directional snapshots and change daily.
+- App-store IAP charts understate categories that monetize through commerce, advertising, bookings, payments, lending, brokerage, enterprise contracts, or web subscriptions.
+- Web traffic is evidence of demand and habit, not proof of profitability.
+- RevenueCat covers apps using its subscription infrastructure and applies its own category buckets; benchmarks are not universal market totals.
+- The cost bands are initial scenario models. Each shortlisted concept requires a feature-level estimate and live vendor/API pricing.
+
+---
+
+## Sources
+
+- **[S1] Sensor Tower — State of Mobile 2026:** https://sensortower.com/press/press-release-boosted-by-gen-ai-services-consumers-spent-more-money-in-apps-than-games-for-first-time
+- **[S2] Appfigures — Highest-Earning and Most-Downloaded Apps, May 2026:** https://appfigures.com/resources/insights/most-downloaded-highest-earning-apps-may-2026
+- **[S3] RevenueCat — State of Subscription Apps 2026:** https://www.revenuecat.com/state-of-subscription-apps
+- **[S4] AppsFlyer — State of Subscriptions for Marketers 2026:** https://www.appsflyer.com/company/newsroom/pr/subscription-trends-report/
+- **[S5] Cloudflare Radar — Top Internet Services of 2025:** https://blog.cloudflare.com/radar-2025-year-in-review-internet-services/
+- **[S6] Similarweb — Digital 100 and category traffic rankings:** https://www.similarweb.com/corp/digital-100/
+- **[S7] AppBrain — current U.S. App Store and Google Play category rankings:** https://www.appbrain.com/stats
+
+**Next scheduled work:** Build the category dossiers in New-Entrant Opportunity order, beginning with Business/Productivity, Education/Coaching, and Health/Fitness.</file><file path="research/01-vertical-ai-business.md"># Domain 1 — Vertical AI / Business Operations
+
+**Recommendation:** PRIORITY 1  
+**Working concept:** AI KPI &amp; Operations Brief for SMB / mid-market teams  
+**Example wedge:** Connect Google Sheets/CSV → define metrics → generate evidence-backed morning brief → flag anomalies → maintain decision/action history.
+
+## 1. Why this domain is attractive
+
+Business apps are less glamorous than consumer AI, but that is part of the opportunity. RevenueCat&apos;s 2026 subscription dataset shows:
+
+- Business is one of the categories most strongly oriented toward pure subscription monetization (76.5% subscriptions-only).
+- Median Day-14 revenue per install is about $0.31, above the overall median.
+- Only 19.1% of Business apps in the dataset are classified as AI-powered, far below Photo &amp; Video (61.4%) and Productivity (41.1%).
+- Business apps tend to monetize more slowly than high-impulse consumer apps, which means the go-to-market model should rely on targeted sales, pilots, referrals, and professional communities rather than hoping for viral App Store discovery.
+
+The strongest thesis is **not** “build another BI tool.” It is to remove the manual interpretation and communication layer that currently sits between dashboards/spreadsheets and decisions.
+
+## 2. Customer problem hypothesis
+
+Target customers:
+
+- Founder-led businesses with financial/operations reporting in Sheets.
+- Small finance, sales-ops, supply-chain, marketing, and operations teams.
+- Agencies reporting recurring client KPIs.
+- Managers who receive multiple spreadsheets or dashboards but still need a human analyst to explain what changed.
+
+Recurring pains to validate:
+
+1. Data exists, but no one has time to interpret it every morning/week.
+2. Existing dashboards show numbers but do not tell the user what changed or why.
+3. Generic chatbots can hallucinate metrics or lose the organization&apos;s definitions.
+4. Teams repeatedly write the same commentary for leadership.
+5. Metric definitions differ across departments.
+6. Alerting tools create noise because they lack business context.
+
+## 3. Proposed differentiated product
+
+### Core v1
+
+- Email / Google / Microsoft login.
+- CSV upload and Google Sheets connection.
+- Metric dictionary: name, formula, source, owner, expected direction, thresholds.
+- Scheduled refresh.
+- Deterministic metric calculations outside the LLM.
+- AI explanation layer using only validated calculated results.
+- Daily/weekly executive brief.
+- Anomaly and threshold alerts.
+- Evidence links back to source rows/ranges.
+- Chat follow-ups such as “why is conversion down?”
+- Action log / notes attached to anomalies.
+
+### Defensibility
+
+The moat should be **governed context**, not model access:
+
+- Persisted metric definitions.
+- Source lineage.
+- Calculation engine.
+- Historical narratives and resolved incidents.
+- Organization-specific vocabulary.
+- Alert feedback loop (“useful / not useful”).
+- Role-specific briefs.
+
+This directly addresses RevenueCat&apos;s 2026 finding that AI apps monetize strongly early but retain worse: recurring utility and organization-specific context are needed to make the product sticky.
+
+## 4. Competitive position
+
+Do not compete head-on with Power BI, Tableau, Looker, ChatGPT, or generic spreadsheet copilots. Instead position as a **narrative and monitoring layer** that can sit above lightweight data sources first.
+
+### Initial wedge
+
+**“Turn the spreadsheet your business already uses into a trusted daily operating brief.”**
+
+Why this wedge is attractive:
+
+- Minimal migration friction.
+- Easy demonstration.
+- Customers already understand Sheets/Excel.
+- Fast time-to-value.
+- Can later expand to BigQuery, Snowflake, SQL Server, HubSpot, Shopify, QuickBooks, Stripe, etc.
+
+## 5. MVP architecture
+
+| Layer | Recommended early choice | Reason |
+|---|---|---|
+| Mobile | React Native + Expo | One iOS/Android codebase |
+| Web | Next.js / React | Admin, configuration, richer analysis |
+| API | Python FastAPI or TypeScript | Mature ecosystem |
+| Database/Auth | Supabase/Postgres | $25/month production entry point; auth included |
+| Background jobs | Managed queue/cron | Scheduled refresh and briefs |
+| File storage | Supabase/S3 compatible | CSVs, exports |
+| AI | GPT-5.6 Luna/Terra routing | Low-cost extraction + stronger reasoning when needed |
+| Billing | RevenueCat for mobile; Stripe for web/B2B | Cross-platform subscription management |
+| Analytics | PostHog/Firebase | Funnel/retention measurement |
+| Error monitoring | Sentry/Firebase Crashlytics | Production support |
+
+## 6. Development effort and cost
+
+### Functional proof-of-concept
+
+Scope: Google Sheet/CSV → three metrics → one daily brief → web/mobile result.
+
+- Estimated effort: 150-300 hours.
+- Contractor blended rate assumption: $20-$45/hour.
+- Cash cost: **$3,000-$13,500**.
+- Founder-assisted target: **$3,000-$7,500**.
+
+### Commercial MVP
+
+Scope includes authentication, organization/workspace model, secure connectors, metric dictionary, scheduled jobs, AI brief, alerts, billing, analytics, error handling, privacy controls, QA, App Store/Play Store release.
+
+Estimated effort:
+
+| Workstream | Hours |
+|---|---:|
+| Product discovery / specification | 60-100 |
+| UX/UI | 100-160 |
+| Mobile app | 220-350 |
+| Web admin | 160-260 |
+| Backend/auth/data model | 220-320 |
+| Google Sheets/CSV ingestion | 100-160 |
+| Metric engine + lineage | 120-220 |
+| AI narrative + evaluation | 100-180 |
+| Alerts/notifications | 50-90 |
+| Billing | 40-70 |
+| QA/security/release | 120-200 |
+| **Total** | **1,290-2,110 hours** |
+
+At a $25-$49/hour development-company benchmark, that implies a theoretical labor envelope around **$32K-$103K**. A founder taking ownership of product definition, data logic, prompt/evaluation work, acceptance testing, documentation, and some implementation can cut cash spend materially.
+
+**Founder-assisted commercial MVP planning target: $15K-$35K.**  
+**Professional team planning target: $40K-$100K.**
+
+## 7. AI unit economics
+
+A business narrative app can be inexpensive to operate if calculations are deterministic and the LLM only interprets structured results.
+
+### Example user-month
+
+Assume one paid workspace generates:
+
+- 60 briefs/analyses per month.
+- Average request: 8,000 input tokens + 1,500 output tokens.
+
+Using GPT-5.6 Luna ($1/M input; $6/M output):
+
+- Input per analysis: ~$0.008.
+- Output per analysis: ~$0.009.
+- Total per analysis: ~$0.017.
+- 60 analyses: **~$1.02/month**.
+
+Using GPT-5.6 Terra ($2.50/M input; $15/M output):
+
+- Input per analysis: ~$0.020.
+- Output per analysis: ~$0.0225.
+- Total per analysis: ~$0.0425.
+- 60 analyses: **~$2.55/month**.
+
+Even allowing for retries, embeddings, summaries, and occasional premium-model escalation, a **$2-$8 AI cost per active workspace per month** is realistic for a well-engineered early product.
+
+This is attractive against potential pricing of $49-$199/month per workspace.
+
+## 8. Monthly operating model
+
+### 100 paying workspaces
+
+Assume $79/month average subscription = $7,900 MRR.
+
+Potential monthly variable/fixed software costs:
+
+| Item | Planning range |
+|---|---:|
+| Supabase / database / storage | $25-$100 |
+| AI usage | $200-$800 |
+| Email/notifications | $20-$100 |
+| Monitoring/analytics | $0-$100 |
+| RevenueCat (if mobile revenue tracked) | 1% after threshold |
+| Misc. SaaS | $50-$150 |
+| **Technical run-rate before human support** | **~$300-$1,300/month** |
+
+The biggest early expense is likely not compute; it is customer acquisition, onboarding, support, and continued development.
+
+## 9. Pricing hypothesis
+
+Test three tiers:
+
+- **Solo:** $29-$49/month — 1 workspace, limited sources.
+- **Team:** $79-$149/month — more sources, alerts, scheduled briefs, multiple users.
+- **Business:** $199-$499/month — integrations, permissions, audit history, branded reporting, priority support.
+
+A mobile App Store subscription is optional. For B2B, web billing may be strategically preferable where platform rules allow it, because the primary sales motion is likely web/demo driven.
+
+## 10. Major risks
+
+- Customers may view the product as a feature inside BI tools rather than a standalone product.
+- Wrong narrative = lost trust. Every claim needs evidence and reproducibility.
+- Connector maintenance can grow quickly.
+- B2B sales cycles can be slower than consumer app conversion.
+- Security expectations rise when business data becomes sensitive.
+- Large AI/BI vendors can copy superficial features.
+
+### Risk reduction
+
+Start with one connector (Sheets), one target persona, and one repeatable use case. Do not build ten connectors before customers pay.
+
+## 11. Validation experiment
+
+1. Recruit 10 managers/business owners who already review recurring spreadsheets.
+2. Ask for a sanitized weekly/daily report.
+3. Manually generate the “AI operating brief” for 2 weeks.
+4. Measure: Did they open it? Did it identify something useful? Did they reply/act? Did they request continuation?
+5. Ask for $49-$99/month to continue.
+
+**Go signal:** 3+ of the first 10 agree to pay or sign a pilot before a full app exists.
+
+## 12. Domain score
+
+| Dimension | Score / 10 |
+|---|---:|
+| Proven willingness to pay | 8 |
+| Competition | 6 |
+| Ease of differentiation | 8 |
+| Build feasibility | 8 |
+| Variable cost economics | 9 |
+| Regulatory simplicity | 8 |
+| Founder-market fit | 10 |
+| Distribution controllability | 8 |
+| **Weighted view** | **8.4 / 10** |
+
+## Sources
+
+- RevenueCat, State of Subscription Apps 2026: https://www.revenuecat.com/state-of-subscription-apps
+- Sensor Tower, State of Mobile 2026: https://sensortower.com/press/press-release-boosted-by-gen-ai-services-consumers-spent-more-money-in-apps-than-games-for-first-time
+- OpenAI model pricing: https://developers.openai.com/api/docs/models/compare
+- Supabase pricing: https://supabase.com/pricing
+- RevenueCat pricing: https://www.revenuecat.com/pricing/
+- Expo pricing: https://expo.dev/pricing
+- Clutch Mobile App Pricing Guide 2026: https://clutch.co/directory/mobile-application-developers/pricing
+- Upwork mobile developer cost guide: https://www.upwork.com/hire/mobile-app-developers/cost/</file><file path="research/02-education-coaching.md"># Domain 2 — Education / AI Coaching
+
+**Recommendation:** PRIORITY 2  
+**Working concept:** Outcome-specific workplace communication and analytics-storytelling coach  
+**Initial wedge:** Professionals practice meetings, presentations, executive explanations, difficult conversations, and data storytelling with AI feedback.
+
+## Why this domain is attractive
+
+Education is a proven recurring-subscription category. Duolingo reported **$298.5M of revenue in Q2 2026** and 58.7M daily active users. RevenueCat&apos;s 2026 subscription benchmarks also show Education as a meaningful subscription category.
+
+The opportunity for a new entrant is not another broad language-learning catalog. A more attractive wedge is a **high-value professional outcome** where users can justify paying because improvement can affect interviews, presentations, promotion, client conversations, or job performance.
+
+## Customer problem hypothesis
+
+Potential segments:
+
+- Non-native English-speaking professionals.
+- Analysts and managers who struggle to translate numbers into executive narratives.
+- International job candidates.
+- First-time managers practicing feedback and difficult conversations.
+- Consultants/sales professionals practicing client presentations.
+
+## Proposed differentiated product
+
+- Profession/seniority/scenario selection.
+- Scenario simulator.
+- Voice or text response.
+- Transcription and rubric-based scoring.
+- Feedback on clarity, concision, structure, vocabulary, delivery, confidence, and factual reasoning.
+- Improved answer generation preserving user intent.
+- Personalized weakness profile.
+- Daily practice plan and progress tracking.
+
+### Strongest initial niche
+
+**Analytics and executive communication coach:** practice explaining dashboards, KPI changes, recommendations, and risks to executives.
+
+## Commercial MVP cost
+
+| Workstream | Hours |
+|---|---:|
+| Product research/curriculum definition | 100-180 |
+| UX/UI | 100-160 |
+| Mobile app | 240-380 |
+| Backend/data model | 160-260 |
+| Speech pipeline | 100-180 |
+| Rubric/evaluation engine | 100-180 |
+| Personalization/progress | 80-140 |
+| Content authoring/admin | 120-220 |
+| Billing/notifications/analytics | 80-130 |
+| QA/privacy/release | 120-200 |
+| **Total** | **1,200-2,030 hours** |
+
+**Founder-assisted commercial MVP target: $15K-$35K.**  
+**Professional team target: $40K-$95K.**
+
+## AI/audio unit economics
+
+Recommended MVP is asynchronous voice rather than unlimited realtime conversation.
+
+Example active subscriber:
+
+- 20 sessions/month.
+- 5 minutes of speech/session = 100 minutes/month.
+- Transcription ~ $1.70/month at the referenced rate.
+- LLM feedback roughly $0.28/month under a lightweight model assumption.
+- TTS allowance roughly $0.25-$1/month.
+
+Planning variable AI/audio cost: **~$2.25-$4/user/month**.
+
+Potential subscription pricing: **$14.99-$24.99/month**, with realtime voice as a capped premium feature.
+
+## Risks
+
+- Generic AI voice tools can replicate superficial functionality.
+- Users may try it but fail to build a habit.
+- Subjective scoring can feel arbitrary.
+- Content quality is a hidden ongoing cost.
+- Realtime voice can compress margins.
+
+## Validation
+
+Recruit 15 analysts/managers, give each five realistic scenarios, provide rubric-based feedback, measure repeat practice and improvement, then test $14.99/$19.99/$29.99 pricing.
+
+**Go signal:** at least 30% voluntarily complete 5+ practices in two weeks and 3-5 agree to pay.
+
+## Domain score
+
+**Weighted view: 7.6 / 10**
+
+## Sources
+
+- Reuters, Duolingo Q2 2026 results: https://www.reuters.com/technology/duolingos-lower-than-expected-revenue-forecast-overshadows-quarterly-beat-2026-08-05/
+- Duolingo SEC filings: https://investors.duolingo.com/financial-information/sec-filings
+- RevenueCat: https://www.revenuecat.com/state-of-subscription-apps
+- OpenAI model/audio pricing: https://developers.openai.com/api/docs/models/compare
+- Clutch mobile app pricing: https://clutch.co/directory/mobile-application-developers/pricing</file><file path="research/03-health-nutrition.md"># Domain 3 — Health / Nutrition
+
+**Recommendation:** PRIORITY 3 — high upside, higher execution/compliance risk  
+**Working concept:** Culturally accurate nutrition tracker for South Asian / Indian home-cooked meals  
+**Initial wedge:** Fast food-photo logging plus ingredient/portion confirmation, transparent confidence ranges, family recipes, and correction learning.
+
+## Why this domain is attractive
+
+Health &amp; Fitness currently has some of the strongest subscription economics in RevenueCat&apos;s 2026 dataset. The opportunity is not “another calorie scanner.” The wedge must solve a population-specific accuracy and workflow problem that generic databases/models handle poorly.
+
+## Customer problem hypothesis
+
+Target users:
+
+- South Asian users tracking calories/macros.
+- Families eating homemade mixed dishes.
+- Users switching between Indian regional cuisines and Western meals.
+- People frustrated by vague database entries such as “curry,” “dal,” or “rice plate.”
+
+## Proposed product
+
+- Food-photo capture.
+- AI identifies likely dishes/components.
+- Confirmation flow for uncertain ingredients and portions.
+- Portion-size selector and optional weight input.
+- Nutrition confidence interval rather than false precision.
+- Regional food database.
+- Family recipe builder.
+- Saved meal templates and leftovers.
+- Correction memory.
+- Calorie/macronutrient goals and trends.
+- Barcode/manual packaged-food search.
+
+## Data strategy
+
+Use a layered food model:
+
+1. USDA / trusted packaged-food nutrition data.
+2. Curated South Asian dish templates.
+3. Ingredient-based recipe calculator.
+4. User-specific corrections and household recipes.
+5. Confidence/source score.
+
+## Compliance boundary
+
+Keep first release in **general wellness**, not diagnosis or treatment. Treat food, weight, wellness, and connected-health information as sensitive. Reassess FDA/FTC/platform requirements before any medical-function expansion.
+
+## Commercial MVP cost
+
+| Workstream | Hours |
+|---|---:|
+| User/food research | 120-200 |
+| UX/UI | 140-220 |
+| Mobile/camera flows | 280-440 |
+| Backend/auth/data | 220-340 |
+| Nutrition DB/recipe engine | 220-380 |
+| Vision/AI pipeline | 180-320 |
+| Personalization/corrections | 100-180 |
+| Goals/trends | 80-140 |
+| Billing/notifications/analytics | 70-120 |
+| Privacy/security/compliance review | 100-200 |
+| QA/device testing/store release | 160-260 |
+| **Total** | **1,670-2,800 hours** |
+
+**Founder-assisted commercial MVP target: $20K-$45K.**  
+**Professional team target: $60K-$140K.**
+
+## AI unit economics
+
+Planning allowance for photo-assisted analysis: **$0.02-$0.08 per meal analysis** during early design. At 90 photo-assisted meals/month, that is roughly **$1.80-$7.20/month** before storage/retries/other services. A safer planning range is **$3-$10/active paid user/month** initially.
+
+This makes caching, meal reuse, lightweight recognition, and deterministic nutrient calculations critical.
+
+## Pricing hypothesis
+
+- Free: manual search + limited photo scans.
+- Plus: $9.99-$14.99/month.
+- Pro: $19.99-$24.99/month.
+- Annual: test $79-$149/year depending usage.
+
+## Validation
+
+Recruit 20 South Asian users who currently track calories/macros, log seven days of meals, compare current workflow to a confirmation-based prototype, catalogue corrections/ambiguity, and test paid reservation at $9.99/$14.99/$19.99.
+
+**Go signal:** repeated evidence that current tools require substantial correction and at least five users commit to paying.
+
+## Domain score
+
+**Weighted view: 7.2 / 10**
+
+## Sources
+
+- RevenueCat: https://www.revenuecat.com/state-of-subscription-apps
+- USDA FoodData Central: https://fdc.nal.usda.gov/api-guide
+- FDA General Wellness guidance: https://www.fda.gov/regulatory-information/search-fda-guidance-documents/general-wellness-policy-low-risk-devices
+- FTC Health Breach Notification Rule: https://www.ftc.gov/legal-library/browse/rules/health-breach-notification-rule
+- Apple App Review Guidelines: https://developer.apple.com/app-store/review/guidelines/
+- Google Play health declaration: https://support.google.com/googleplay/android-developer/answer/14738291</file><file path="research/04-creator-photo-video.md"># Domain 4 — Creator / Photo / Video AI
+
+**Recommendation:** PRIORITY 4 — pursue only with a sharply vertical workflow  
+**Working concept:** Profession-specific content studio rather than a generic AI editor.
+
+## Why this domain is attractive — and dangerous
+
+Photo &amp; Video is one of the strongest monetizing subscription categories, but also one of the most competitive. RevenueCat&apos;s 2026 benchmarks classify roughly **61.4% of Photo &amp; Video apps as AI-powered**.
+
+The viable founder strategy is to own an **end-to-end job for one profession**, such as real-estate listings, restaurant social content, marketplace seller assets, or contractor before/after packages.
+
+## Recommended wedge
+
+A strong candidate is:
+
+&gt; **AI Listing Studio for local service businesses or real-estate professionals.**
+
+Upload a batch of photos once; receive platform-ready images, captions, story/reel assets, and a publish queue.
+
+## Commercial MVP cost
+
+| Workstream | Hours |
+|---|---:|
+| Vertical workflow/user research | 100-180 |
+| UX/UI | 140-220 |
+| Mobile/web upload/editor | 300-500 |
+| Backend/job orchestration | 220-360 |
+| Storage/CDN/media pipeline | 120-220 |
+| Image AI pipeline | 160-280 |
+| Video generation workflow | 120-220 |
+| Brand/template system | 120-200 |
+| Billing/credits/usage limits | 80-140 |
+| Export/social integrations | 120-240 |
+| Moderation/privacy/security | 100-180 |
+| QA/performance/release | 180-300 |
+| **Total** | **1,760-3,040 hours** |
+
+**Founder-assisted commercial MVP target: $30K-$75K.**  
+**Professional team target: $85K-$180K.**
+
+## Unit economics
+
+Image processing/generation can often stay in the few-cents to low-tens-of-cents range per output, depending quality and provider. Video is the major cost risk.
+
+Current Sora 2 reference pricing is around **$0.10/second** for 720p generation. That implies about $1 for a 10-second generation before retries. Heavy regeneration can quickly destroy a low-priced unlimited plan.
+
+**Rule:** do not launch unlimited AI video. Use credits and transparent usage limits.
+
+## Pricing hypothesis
+
+- Starter: $29-$49/month.
+- Professional: $79-$129/month.
+- Agency: $199-$499/month.
+- Additional generation credits separately.
+
+## Validation
+
+Do not build an editor first. Pick one profession, recruit 10-20 businesses, manually create weekly content packages using existing tools, charge $50-$150, and track whether customers actually post the assets and repurchase.
+
+**Go signal:** at least five businesses pay for a second month/package.
+
+## Domain score
+
+**Weighted view: 6.5 / 10**
+
+## Sources
+
+- RevenueCat: https://www.revenuecat.com/state-of-subscription-apps
+- OpenAI Sora 2: https://developers.openai.com/api/docs/models/sora-2
+- OpenAI models: https://developers.openai.com/api/docs/models
+- Clutch: https://clutch.co/directory/mobile-application-developers/pricing</file><file path="sources/2026-market-source-registry.md"># 2026 Market Research Source Registry
+
+**Registry date:** August 8, 2026  
+**Scope:** Mobile application economics, current iOS/Android category leaders, web demand, subscription performance, and cross-platform product research.
+
+## Purpose
+
+This registry records the sources used to create the top-ten cross-platform category landscape and defines how each source may—and may not—be interpreted.
+
+No single source answers all of the following:
+
+- Which products are currently popular?
+- Which products earn the most money?
+- Which categories retain subscribers?
+- Which web services have high demand?
+- Which category offers a realistic entry opportunity?
+
+The research therefore triangulates multiple source types.
+
+---
+
+## Source hierarchy
+
+### Tier 1 — category economics and market direction
+
+Use these for category-level spending, growth, conversion, retention, subscription, paid-acquisition, and platform economics.
+
+#### Sensor Tower — State of Mobile 2026
+
+- **Source:** https://sensortower.com/press/press-release-boosted-by-gen-ai-services-consumers-spent-more-money-in-apps-than-games-for-first-time
+- **Used for:** 2025 global in-app-purchase spending; year-over-year growth; non-game versus game revenue; generative-AI and short-drama momentum; broad non-game revenue pools.
+- **Strength:** Large commercial mobile-intelligence provider with global category estimates.
+- **Limitation:** Individual app and market values are estimates based on Sensor Tower methodology, not audited store/company financial statements.
+
+#### RevenueCat — State of Subscription Apps 2026
+
+- **Source:** https://www.revenuecat.com/state-of-subscription-apps
+- **Used for:** Download-to-trial, download-to-paid, trial-to-paid, revenue per install, retention, refund behavior, AI versus non-AI economics, category performance, App Store versus Google Play monetization, and web-revenue adoption.
+- **Strength:** Large first-party operational dataset from applications using RevenueCat infrastructure across iOS, Android, and web.
+- **Limitation:** The sample reflects RevenueCat customers and subscription applications. It does not represent all apps, advertising businesses, commerce marketplaces, banking, travel booking, games, or enterprise contracts.
+
+#### AppsFlyer — State of Subscriptions for Marketers 2026
+
+- **Source:** https://www.appsflyer.com/company/newsroom/pr/subscription-trends-report/
+- **Used for:** Paid-install behavior, short-drama and streaming growth, spend concentration, and trial/paid-conversion context.
+- **Strength:** Large mobile-measurement and attribution dataset.
+- **Limitation:** Focuses on measured marketing/subscription activity; definitions and coverage differ from Sensor Tower and RevenueCat.
+
+---
+
+## Tier 2 — current application leaders and trend signals
+
+Use these for current product names, directional grossing/download ranks, and category composition. Do not treat a chart position as audited revenue or durable product-market fit.
+
+### Appfigures — May 2026 global app rankings
+
+- **Source:** https://appfigures.com/resources/insights/most-downloaded-highest-earning-apps-may-2026
+- **Used for:** Estimated global top-download and highest-earning mobile applications; current evidence for ChatGPT, TikTok, YouTube, CapCut, Google One, and other leaders.
+- **Strength:** Current app-intelligence estimates with a transparent distinction between downloads and revenue.
+- **Limitation:** Revenue is estimated and generally represents mobile store economics after store fees. It does not capture all web, advertising, commerce, enterprise, or off-store revenue.
+
+### AppBrain — current U.S. application rankings
+
+- **Root:** https://www.appbrain.com/stats
+- **Used for:** Directional snapshots of current top-grossing iOS and Google Play products by category in the United States.
+- **Strength:** Makes category-level current charts available for both ecosystems.
+- **Limitations:** Ranks can change daily; methodology and coverage should be treated as directional. Store-grossing ranks understate products monetized through advertising, commerce, bookings, payments, lending, brokerage, and enterprise contracts.
+
+#### Productivity
+
+- iOS: https://www.appbrain.com/stats/appstore-rankings/top_grossing/productivity/us
+- Android: https://www.appbrain.com/stats/google-play-rankings/top_grossing/productivity/us
+
+#### Business
+
+- iOS: https://www.appbrain.com/stats/appstore-rankings/top_grossing/business/us
+- Android: https://www.appbrain.com/stats/google-play-rankings/top_grossing/business/us
+
+#### Health &amp; Fitness
+
+- iOS: https://www.appbrain.com/stats/appstore-rankings/top_grossing/health_and_fitness/us
+- Android: https://www.appbrain.com/stats/google-play-rankings/top_grossing/health_fitness/us
+
+#### Education
+
+- iOS: https://www.appbrain.com/stats/appstore-rankings/top_grossing/education/us
+- Android: https://www.appbrain.com/stats/google-play-rankings/top_grossing/education/us
+
+#### Finance
+
+- iOS: https://www.appbrain.com/stats/appstore-rankings/top_grossing/finance/us
+- Android: https://www.appbrain.com/stats/google-play-rankings/top_grossing/finance/us
+
+#### Shopping
+
+- iOS: https://www.appbrain.com/stats/appstore-rankings/top_grossing/shopping/us
+- Android: https://www.appbrain.com/stats/google-play-rankings/top_grossing/shopping/us
+
+#### Entertainment
+
+- iOS: https://www.appbrain.com/stats/appstore-rankings/top_grossing/entertainment/us
+- Android: https://www.appbrain.com/stats/google-play-rankings/top_grossing/entertainment/us
+
+#### Travel
+
+- iOS: https://www.appbrain.com/stats/appstore-rankings/top_grossing/travel/us
+- Android: https://www.appbrain.com/stats/google-play-rankings/top_grossing/travel_local/us
+
+#### Social, Dating &amp; Lifestyle
+
+- iOS Lifestyle: https://www.appbrain.com/stats/appstore-rankings/top_grossing/lifestyle/us
+- Android Dating: https://www.appbrain.com/stats/google-play-rankings/top_grossing/dating/us
+- Android Social: https://www.appbrain.com/stats/google-play-rankings/top_grossing/social/us
+
+---
+
+## Tier 3 — web demand and cross-platform behavior
+
+Use these to identify major web services, discovery behavior, web-first competitors, and the role of web in a category. Web visits are demand signals—not proof of revenue, subscriptions, or profitability.
+
+### Cloudflare Radar — 2025 Year in Review: Internet Services
+
+- **Source:** https://blog.cloudflare.com/radar-2025-year-in-review-internet-services/
+- **Used for:** Global relative rankings across generative AI, social, messaging, ecommerce, streaming, and financial services.
+- **Strength:** Traffic-derived view across major Internet services and categories.
+- **Limitation:** Relative traffic rank is not directly comparable with mobile downloads, active users, revenue, or profit.
+
+### Similarweb — Digital 100 and category rankings
+
+- **Source:** https://www.similarweb.com/corp/digital-100/
+- **Used for:** Fast-growing digital properties, website traffic trends, and category-level web demand.
+- **Strength:** Broad web/digital measurement and competitive comparison.
+- **Limitation:** Public pages expose only part of the underlying dataset. Traffic estimates can differ from company-reported users and do not show product economics.
+
+---
+
+## Tier 4 — primary product and regulatory sources
+
+Each category dossier should add primary sources specific to the products and risks being evaluated.
+
+Examples include:
+
+- Official App Store and Google Play product listings.
+- Official pricing and terms pages.
+- Company investor-relations and regulatory filings.
+- Product documentation and security/privacy policies.
+- Platform developer and review policies.
+- Government regulator guidance.
+- Public APIs and data-provider documentation.
+
+Primary sources should override third-party summaries for product features, published pricing, policies, and disclosed company financials.
+
+---
+
+## Source-use rules
+
+1. **Do not mix downloads, monthly active users, website visits, subscribers, gross billings, and revenue.** Label the measure precisely.
+2. **Do not treat third-party revenue estimates as audited facts.** Use terms such as “estimated” and identify the provider.
+3. **Record the observation date for volatile data.** App rankings, pricing, and product features can change quickly.
+4. **Use country and platform qualifiers.** A U.S. iOS rank is not a global Android rank.
+5. **Separate market proof from entry attractiveness.** A giant incumbent proves demand but may also prove the category is difficult to enter.
+6. **Use multiple independent evidence types before ranking an opportunity.** Category economics, product leaders, user complaints, pricing, distribution, and build cost should agree.
+7. **Prefer primary sources for legal, regulatory, policy, pricing, and technical claims.**
+8. **Preserve contradictory evidence.** Do not discard a credible source merely because it weakens the desired idea.
+9. **Do not use current store charts as a historical time series unless snapshots have been retained.**
+10. **Re-check live sources before committing capital.** This registry captures the market as researched on August 8, 2026.
+
+---
+
+## Evidence confidence labels
+
+Each future analytical claim should use one of these labels internally:
+
+| Label | Meaning |
+|---|---|
+| **High** | Primary disclosure, regulator/platform documentation, or multiple consistent high-quality sources |
+| **Medium** | Reputable third-party estimate or one strong source with understandable methodology |
+| **Directional** | Current rank, traffic estimate, anecdotal review pattern, or incomplete public data |
+| **Hypothesis** | Inference requiring customer or behavioral validation |
+
+Opportunity scores are always analytical judgments, even when their input data are high-confidence.
+
+---
+
+## Planned additions
+
+Each category research folder should eventually contain or link to:
+
+- `competitors.csv`
+- `pricing-snapshot.csv`
+- `review-evidence.csv`
+- `feature-matrix.csv`
+- `source-notes.md`
+- `last-verified.md`
+
+This makes the research reproducible and prevents conclusions from becoming detached from their underlying evidence.</file><file path="README.md"># App Opportunity Research
+
+**Last updated:** August 9, 2026  
+**Purpose:** Research, compare, validate, and financially gate multiple potential application businesses across iOS, Android, and the web.
+
+## What this repository is
+
+This is a **portfolio research repository**, not the codebase for one application.
+
+It is intended to produce multiple evidence-backed product opportunities over time. Market research, competitor data, app-review mining, pricing analysis, cost models, experiments, and investment decisions remain here. When an opportunity earns a formal GO decision, its application is created in a separate private product repository.
+
+## Current cross-platform landscape
+
+The first portfolio map covers ten commercially important categories across the Apple App Store, Google Play, and the web.
+
+- [`research/00-top-10-cross-platform-categories.md`](./research/00-top-10-cross-platform-categories.md) — full category landscape, platform leaders, opportunity ranking, cost bands, and category briefs.
+- [`market-data/top-10-cross-platform-category-scorecard-2026.csv`](./market-data/top-10-cross-platform-category-scorecard-2026.csv) — machine-readable category scorecard.
+- [`decisions/category-research-roadmap.md`](./decisions/category-research-roadmap.md) — portfolio funnel, standard research method, scoring system, and capital-release gates.
+- [`sources/2026-market-source-registry.md`](./sources/2026-market-source-registry.md) — source hierarchy, links, limitations, and evidence rules.
+
+### Two rankings are intentionally maintained
+
+The categories with the most current money and attention are not necessarily the best categories for a new entrant.
+
+| Market-power rank | Category | New-entrant rank | Portfolio view |
+|---:|---|---:|---|
+| 1 | Social, Dating &amp; Communities | 10 | Massive market; severe network, safety, moderation, and acquisition barriers |
+| 2 | Entertainment, Streaming &amp; Short Drama | 9 | Strong spend; content and paid-distribution economics dominate |
+| 3 | AI Assistants &amp; Vertical Agents | 6 | Strong demand; pursue only through a focused workflow and proprietary context |
+| 4 | Shopping, Resale &amp; Seller Tools | 5 | Favor seller intelligence and workflow tools over a new marketplace |
+| 5 | Creator, Photo &amp; Video Tools | 7 | Proven subscriptions but highly AI-saturated and inference-cost exposed |
+| 6 | Business, Productivity &amp; Utilities | 1 | **Best risk-adjusted starting category** |
+| 7 | Finance, Budgeting &amp; Investing | 8 | Strong willingness to pay; trust, data, security, and regulation raise the barrier |
+| 8 | Health, Fitness &amp; Nutrition | 3 | Excellent subscription economics; higher privacy, policy, and accuracy obligations |
+| 9 | Education, Language &amp; Professional Coaching | 2 | Strong outcome-specific and habit-based opportunities |
+| 10 | Travel, Navigation &amp; Local Discovery | 4 | Attractive focused utilities; real-time data and seasonality matter |
+
+AI is treated primarily as a **capability inside a domain product**, not as a complete category thesis. A vertical finance, health, travel, education, or business agent should be evaluated first through the economics and customer problem of that domain.
+
+## Active candidate build plans
+
+### Project Aahar — Health, Fitness &amp; Nutrition
+
+A nutrition-first general-wellness application for South Asian adults. The proposed wedge is fast photo-assisted meal logging with targeted confirmation questions, transparent nutrient ranges, deterministic calculations, and household recipe memory.
+
+- [`plans/health-fitness-nutrition/01-project-aahar-build-plan.md`](./plans/health-fitness-nutrition/01-project-aahar-build-plan.md) — product scope, user journeys, AI and nutrition architecture, privacy/compliance boundary, delivery phases, costs, metrics, launch plan, and GO/REVISE/KILL gates.
+- [`plans/health-fitness-nutrition/02-project-aahar-mvp-backlog.csv`](./plans/health-fitness-nutrition/02-project-aahar-mvp-backlog.csv) — phase-by-phase executable backlog with owners, dependencies, acceptance criteria, and investment gates.
+
+**Current status:** Phase 0 validation plan only. A separate product repository and commercial build are not approved until the concept passes the documented gates.
+
+## Existing first-pass domain studies
+
+These reports predate the broader ten-category map and are now treated as initial dossiers within the portfolio:
+
+- [`research/01-vertical-ai-business.md`](./research/01-vertical-ai-business.md)
+- [`research/02-education-coaching.md`](./research/02-education-coaching.md)
+- [`research/03-health-nutrition.md`](./research/03-health-nutrition.md)
+- [`research/04-creator-photo-video.md`](./research/04-creator-photo-video.md)
+- [`financial-models/shared-cost-model.md`](./financial-models/shared-cost-model.md)
+
+They will be revised as deeper competitor, pricing, review, and validation evidence is collected.
+
+## Portfolio funnel
+
+The research program is designed to reduce 10 broad markets to a small number of investable products:
+
+1. **10 category tracks**
+2. **3–5 concepts per category** — approximately 30–50 concepts
+3. **One evidence-backed shortlist per category**
+4. **Five low-cost validation experiments**
+5. **Two or three concierge/prototype candidates**
+6. **Separate product repository only after a GO decision**
+
+More than one application may ultimately be built, but development capital is released sequentially rather than spread across ten simultaneous builds.
+
+## Research order
+
+### Wave 1
+
+1. Business, Productivity &amp; Utilities
+2. Education, Language &amp; Professional Coaching
+3. Health, Fitness &amp; Nutrition
+
+### Wave 2
+
+4. Travel, Navigation &amp; Local Discovery
+5. Shopping, Resale &amp; Seller Tools
+6. Finance, Budgeting &amp; Investing
+
+### Wave 3
+
+7. AI Assistants &amp; Vertical Agents
+8. Creator, Photo &amp; Video Tools
+
+### Observe first
+
+9. Entertainment, Streaming &amp; Short Drama
+10. Social, Dating &amp; Communities
+
+## Standard category research package
+
+Every category should eventually contain:
+
+- Top iOS, Android, and web products.
+- Pricing, trials, monetization, target segment, positioning, and distribution.
+- A feature and workflow matrix.
+- 500–1,500 pieces of review/support/community evidence where feasible.
+- Complaint clusters with frequency, severity, workaround, and willingness-to-pay implications.
+- Three to five differentiated product concepts.
+- Founder-assisted and professional build estimates.
+- API/infrastructure economics at 100, 1,000, and 10,000 active users.
+- Regulatory, privacy, safety, content, and platform-policy risks.
+- A low-cost validation experiment with explicit pass, revise, and kill thresholds.
+
+## Investment gates
+
+### Gate 0 — desk research
+
+Build the competitor map, complaint clusters, concept set, and preliminary economics.
+
+### Gate 1 — problem and price validation
+
+Do not spend more than approximately **$2,500–$3,000 per shortlisted concept** before repeated pain and real willingness-to-pay evidence exists.
+
+### Gate 2 — functional proof
+
+Do not spend more than approximately **$10,000–$12,000 cumulatively for most concepts** before users repeat the workflow and real payment or pilot evidence appears.
+
+### Gate 3 — commercial MVP
+
+Only after Gate 2 should the project receive a feature-level estimate, privacy/policy review, approved budget, formal GO record, and separate product repository.
+
+## Core principle
+
+A category is not selected because it is trending, because an incumbent earns substantial revenue, or because an AI-generated concept sounds compelling.
+
+A product earns investment only when four things align:
+
+&gt; **Repeated painful problem + reachable customer + credible differentiated workflow + economics supported by actual behavior.**
+
+## Important research limitations
+
+Third-party mobile revenue and download figures are estimates rather than audited company financial statements. Store rankings change frequently and underrepresent products monetized through advertising, commerce, bookings, payments, lending, brokerage, enterprise contracts, or web subscriptions. Website traffic indicates demand and habit, not necessarily profitability. Every shortlisted concept must be re-verified before capital is committed.</file></files></repomix>
